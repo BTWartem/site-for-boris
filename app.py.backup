@@ -1,0 +1,196 @@
+import os
+import re
+import datetime
+from flask import Flask, render_template, request, flash, redirect, url_for
+from flask_mail import Mail, Message
+from dotenv import load_dotenv
+
+load_dotenv()
+
+app = Flask(__name__)
+app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'dev-secret-key-change-in-production')
+
+# Конфигурация почты
+app.config['MAIL_SERVER'] = os.environ.get('MAIL_SERVER', 'smtp.gmail.com')
+app.config['MAIL_PORT'] = int(os.environ.get('MAIL_PORT', 587))
+app.config['MAIL_USE_TLS'] = os.environ.get('MAIL_USE_TLS', 'True').lower() in ['true', '1', 't']
+app.config['MAIL_USERNAME'] = os.environ.get('MAIL_USERNAME')
+app.config['MAIL_PASSWORD'] = os.environ.get('MAIL_PASSWORD')
+app.config['MAIL_DEFAULT_SENDER'] = os.environ.get('MAIL_DEFAULT_SENDER', app.config['MAIL_USERNAME'])
+
+mail = Mail(app)
+
+def validate_form_data(data):
+    """Валидация данных формы"""
+    errors = {}
+    
+    # Имя: не пустое, минимум 2 символа
+    if not data.get('name') or len(data['name'].strip()) < 2:
+        errors['name'] = 'Введите имя (минимум 2 символа)'
+    
+    # Телефон: не пустой, содержит цифры
+    phone = data.get('phone', '')
+    if not phone:
+        errors['phone'] = 'Введите номер телефона'
+    elif not re.match(r'^[\d\s\-\+\(\)]+$', phone):
+        errors['phone'] = 'Введите корректный номер телефона'
+    
+    # Email: валидный формат
+    email = data.get('email', '')
+    if not email:
+        errors['email'] = 'Введите email'
+    elif not re.match(r'^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$', email):
+        errors['email'] = 'Введите корректный email'
+    
+    # Сообщение: не более 500 символов
+    message = data.get('message', '')
+    if len(message) > 500:
+        errors['message'] = 'Сообщение не должно превышать 500 символов'
+    
+    return errors
+
+# Главная страница
+@app.route('/')
+def index():
+    return render_template('index.html')
+
+# Добавьте этот маршрут для тестирования почты
+@app.route('/test-mail')
+def test_mail():
+    try:
+        msg = Message(
+            subject='Тестовая заявка с сайта',
+            sender=app.config['MAIL_DEFAULT_SENDER'],
+            recipients=[app.config['MAIL_USERNAME']],  # Отправить себе
+            body='Это тестовое письмо. Если вы его видите, почта настроена правильно!'
+        )
+        mail.send(msg)
+        return '✅ Тестовое письмо отправлено! Проверьте вашу почту.'
+    except Exception as e:
+        return f'❌ Ошибка: {str(e)}'
+
+# О группе компаний
+@app.route('/about')
+def about():
+    return render_template('about.html')
+
+# Услуги
+@app.route('/services')
+def services():
+    return render_template('services.html')
+
+# Логистика
+@app.route('/services/logistics')
+def service_logistics():
+    return render_template('services/logistics.html')
+
+# Консалтинг
+@app.route('/services/consulting')
+def service_consulting():
+    return render_template('services/consulting.html')
+
+# CHB Trading
+@app.route('/services/chb-trading')
+def service_chb_trading():
+    return render_template('services/chb-trading.html')
+
+# Sandwave
+@app.route('/services/sandwave')
+def service_sandwave():
+    return render_template('services/sandwave.html')
+
+# Офис в Китае
+@app.route('/services/china-office')
+def service_china_office():
+    return render_template('services/china-office.html')
+
+# Контакты
+@app.route('/contacts')
+def contacts():
+    return render_template('contacts.html')
+
+
+@app.route('/application', methods=['GET', 'POST'])
+def application():
+    if request.method == 'POST':
+        # Получаем данные
+        form_data = {
+            'name': request.form.get('name', '').strip(),
+            'phone': request.form.get('phone', '').strip(),
+            'email': request.form.get('email', '').strip(),
+            'message': request.form.get('message', '').strip(),
+            'website': request.form.get('website', '').strip(),
+            'service': request.form.get('service', '')
+        }
+
+        print(f"DEBUG: Получена заявка от {form_data['name']}")
+
+        # Проверка honeypot
+        if form_data['website']:
+            flash('Заявка отклонена', 'error')
+            return redirect(url_for('application'))
+
+        # Простая валидация
+        errors = {}
+        if not form_data['name'] or len(form_data['name']) < 2:
+            errors['name'] = 'Введите имя (минимум 2 символа)'
+        if not form_data['phone']:
+            errors['phone'] = 'Введите телефон'
+        if not form_data['email'] or '@' not in form_data['email']:
+            errors['email'] = 'Введите корректный email'
+
+        if not errors:
+            try:
+                # Определяем тему письма
+                service_map = {
+                    'logistics': 'Логистика',
+                    'consulting': 'Консалтинг (юридический)',
+                    'chb-trading': 'CHB Trading',
+                    'sandwave': 'Sandwave',
+                    'china-office': 'Офис в Китае',
+                    'other': 'Другое',
+                    '': 'Общая заявка'
+                }
+                service_name = service_map.get(form_data['service'], 'Общая заявка')
+
+                # Формируем тело письма - ИСПРАВЛЕННАЯ СТРОКА:
+                # Используем datetime.now() а не datetime.datetime.now()
+                body = f'''НОВАЯ ЗАЯВКА С САЙТА
+
+Услуга: {service_name}
+Имя: {form_data['name']}
+Телефон: {form_data['phone']}
+Email: {form_data['email']}
+Сообщение: {form_data['message']}
+
+---
+Дата: {datetime.now().strftime("%Y-%m-%d %H:%M:%S")}
+'''
+
+                # Отправка email
+                msg = Message(
+                    subject=f'📋 Новая заявка: {form_data["name"]}',
+                    recipients=['artemrad@yandex.ru'],
+                    body=body
+                )
+
+                print(f"DEBUG: Отправляю письмо...")
+                mail.send(msg)
+                print(f"DEBUG: Письмо отправлено успешно!")
+
+                flash('✅ Заявка успешно отправлена! Мы свяжемся с вами в ближайшее время.', 'success')
+                return redirect(url_for('application'))
+
+            except Exception as e:
+                print(f"DEBUG: Ошибка отправки: {e}")
+                flash(f'❌ Ошибка при отправке: {str(e)}', 'error')
+                return render_template('application.html', form_data=form_data)
+        else:
+            for field, error in errors.items():
+                flash(f'❌ {error}', 'error')
+            return render_template('application.html', form_data=form_data)
+
+    return render_template('application.html', form_data={})
+
+if __name__ == '__main__':
+    app.run(debug=True, host='0.0.0.0', port=5000)

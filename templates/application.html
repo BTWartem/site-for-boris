@@ -1,0 +1,242 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1>Форма заявки</h1>
+        <p class="lead">Заполните форму ниже и мы свяжемся с вами в течение 24 часов</p>
+    </div>
+    
+    <div class="form-wrapper">
+        <form method="POST" action="{{ url_for('application') }}" id="application-form" novalidate>
+            <!-- Honeypot поле (скрытое для пользователя, но видимое для ботов) -->
+            <div class="honeypot">
+                <label for="website">Оставьте это поле пустым</label>
+                <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+            
+            <div class="form-grid">
+                <!-- Левая колонка -->
+                <div class="form-column">
+                    <div class="form-group">
+                        <label for="name" class="required">
+                            <i class="fas fa-user"></i> Ваше имя
+                        </label>
+                        <input type="text" id="name" name="name" 
+                               value="{{ form_data.get('name', '') }}"
+                               placeholder="Иван Иванов" 
+                               required
+                               minlength="2"
+                               maxlength="100">
+                        <div class="form-hint">Минимум 2 символа</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone" class="required">
+                            <i class="fas fa-phone"></i> Телефон
+                        </label>
+                        <input type="tel" id="phone" name="phone" 
+                               value="{{ form_data.get('phone', '') }}"
+                               placeholder="+7 (999) 123-45-67" 
+                               required>
+                        <div class="form-hint">Мы перезвоним на этот номер</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email" class="required">
+                            <i class="fas fa-envelope"></i> Email
+                        </label>
+                        <input type="email" id="email" name="email" 
+                               value="{{ form_data.get('email', '') }}"
+                               placeholder="ivan@example.com" 
+                               required>
+                        <div class="form-hint">На эту почту придет подтверждение</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="service">
+                            <i class="fas fa-briefcase"></i> Интересующая услуга
+                        </label>
+                        <select id="service" name="service">
+                            <option value="">Выберите услугу</option>
+                            <option value="logistics" {% if form_data.get('service') == 'logistics' %}selected{% endif %}>Логистика</option>
+                            <option value="consulting" {% if form_data.get('service') == 'consulting' %}selected{% endif %}>Консалтинг (юридический)</option>
+                            <option value="chb-trading" {% if form_data.get('service') == 'chb-trading' %}selected{% endif %}>CHB Trading</option>
+                            <option value="sandwave" {% if form_data.get('service') == 'sandwave' %}selected{% endif %}>Sandwave</option>
+                            <option value="china-office" {% if form_data.get('service') == 'china-office' %}selected{% endif %}>Офис в Китае</option>
+                            <option value="other" {% if form_data.get('service') == 'other' %}selected{% endif %}>Другое</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Правая колонка -->
+                <div class="form-column">
+                    <div class="form-group">
+                        <label for="message">
+                            <i class="fas fa-comment"></i> Сообщение
+                        </label>
+                        <textarea id="message" name="message" 
+                                 rows="8"
+                                 placeholder="Опишите вашу задачу, сроки, бюджет или задайте вопрос...">{{ form_data.get('message', '') }}</textarea>
+                        <div class="form-counter">
+                            <span id="char-count">0</span>/500 символов
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <div class="form-check">
+                            <input type="checkbox" id="privacy" name="privacy" required>
+                            <label for="privacy" class="form-check-label">
+                                Я соглашаюсь с обработкой персональных данных в соответствии с 
+                                <a href="#" target="_blank">политикой конфиденциальности</a>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-submit">
+                        <button type="submit" class="btn-submit">
+                            <i class="fas fa-paper-plane"></i> Отправить заявку
+                        </button>
+                        <div class="form-note">
+                            <p><i class="fas fa-info-circle"></i> После отправки вы получите подтверждение на email</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        
+        <!-- Контактная информация рядом с формой -->
+        <div class="contact-sidebar">
+            <h3><i class="fas fa-headset"></i> Альтернативные способы связи</h3>
+            <div class="contact-method">
+                <i class="fas fa-phone-alt"></i>
+                <div>
+                    <strong>Телефон</strong>
+                    <p>+7 (XXX) XXX-XX-XX</p>
+                </div>
+            </div>
+            <div class="contact-method">
+                <i class="fas fa-envelope"></i>
+                <div>
+                    <strong>Email</strong>
+                    <p>info@company-group.ru</p>
+                </div>
+            </div>
+            <div class="contact-method">
+                <i class="fas fa-clock"></i>
+                <div>
+                    <strong>Время работы</strong>
+                    <p>Пн-Пт: 9:00-18:00</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('application-form');
+    const messageField = document.getElementById('message');
+    const charCount = document.getElementById('char-count');
+    const phoneField = document.getElementById('phone');
+    
+    // Счетчик символов для сообщения
+    if (messageField && charCount) {
+        charCount.textContent = messageField.value.length;
+        
+        messageField.addEventListener('input', function() {
+            const length = this.value.length;
+            charCount.textContent = length;
+            
+            // Меняем цвет если接近 лимита
+            if (length > 450) {
+                charCount.style.color = '#e74c3c';
+            } else if (length > 400) {
+                charCount.style.color = '#f39c12';
+            } else {
+                charCount.style.color = '';
+            }
+        });
+    }
+    
+    // Маска для телефона (упрощенная)
+    if (phoneField) {
+        phoneField.addEventListener('input', function(e) {
+            let value = this.value.replace(/\D/g, '');
+            
+            if (value.length > 0) {
+                if (!value.startsWith('7') && !value.startsWith('8')) {
+                    value = '7' + value;
+                }
+                
+                let formatted = '+7 ';
+                if (value.length > 1) {
+                    formatted += '(' + value.substring(1, 4);
+                }
+                if (value.length > 4) {
+                    formatted += ') ' + value.substring(4, 7);
+                }
+                if (value.length > 7) {
+                    formatted += '-' + value.substring(7, 9);
+                }
+                if (value.length > 9) {
+                    formatted += '-' + value.substring(9, 11);
+                }
+                
+                this.value = formatted;
+            }
+        });
+    }
+    
+    // Валидация формы перед отправкой
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            let isValid = true;
+            
+            // Проверяем обязательные поля
+            const requiredFields = form.querySelectorAll('[required]');
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    isValid = false;
+                    field.classList.add('error');
+                    
+                    // Показываем сообщение об ошибке
+                    let errorDiv = field.parentElement.querySelector('.field-error');
+                    if (!errorDiv) {
+                        errorDiv = document.createElement('div');
+                        errorDiv.className = 'field-error';
+                        field.parentElement.appendChild(errorDiv);
+                    }
+                    errorDiv.textContent = 'Это поле обязательно для заполнения';
+                } else {
+                    field.classList.remove('error');
+                    const errorDiv = field.parentElement.querySelector('.field-error');
+                    if (errorDiv) {
+                        errorDiv.remove();
+                    }
+                }
+            });
+            
+            // Проверка email
+            const emailField = document.getElementById('email');
+            if (emailField && emailField.value) {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(emailField.value)) {
+                    isValid = false;
+                    emailField.classList.add('error');
+                }
+            }
+            
+            if (!isValid) {
+                e.preventDefault();
+                // Прокручиваем к первой ошибке
+                const firstError = form.querySelector('.error');
+                if (firstError) {
+                    firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

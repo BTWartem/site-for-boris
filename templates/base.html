@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Группа компаний{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Группа компаний</div>
+            <ul>
+                <li><a href="{{ url_for('index') }}">Главная</a></li>
+                <li><a href="{{ url_for('about') }}">О группе</a></li>
+                <li class="dropdown">
+                    <a href="{{ url_for('services') }}">Услуги</a>
+                    <ul>
+                        <li><a href="{{ url_for('service_logistics') }}">Логистика</a></li>
+                        <li><a href="{{ url_for('service_consulting') }}">Консалтинг</a></li>
+                        <li><a href="{{ url_for('service_chb_trading') }}">CHB Trading</a></li>
+                        <li><a href="{{ url_for('service_sandwave') }}">Sandwave</a></li>
+                        <li><a href="{{ url_for('service_china_office') }}">Офис в Китае</a></li>
+                    </ul>
+                </li>
+                <li><a href="{{ url_for('application') }}">Заявка</a></li>
+                <li><a href="{{ url_for('contacts') }}">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <div class="flash flash-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Группа компаний</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
