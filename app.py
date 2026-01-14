@@ -1,6 +1,6 @@
 import os
 import logging
-from datetime import datetime  # Правильный импорт!
+from datetime import datetime
 from flask import Flask, render_template, request, flash, redirect, url_for
 from flask_mail import Mail, Message
 from dotenv import load_dotenv
@@ -62,6 +62,7 @@ def service_china_office():
 def contacts():
     return render_template('contacts.html')
 
+
 @app.route('/application', methods=['GET', 'POST'])
 def application():
     if request.method == 'POST':
@@ -73,14 +74,14 @@ def application():
             'website': request.form.get('website', '').strip(),
             'service': request.form.get('service', '')
         }
-        
+
         print(f"DEBUG: Получена заявка от {form_data['name']}")
-        
+
         # Honeypot проверка
         if form_data['website']:
             flash('Заявка отклонена', 'error')
             return redirect(url_for('application'))
-        
+
         # Валидация
         errors = []
         if not form_data['name'] or len(form_data['name']) < 2:
@@ -89,12 +90,12 @@ def application():
             errors.append('Введите телефон')
         if not form_data['email'] or '@' not in form_data['email']:
             errors.append('Введите корректный email')
-        
+
         if errors:
             for error in errors:
                 flash(f'❌ {error}', 'error')
             return render_template('application.html', form_data=form_data)
-        
+
         try:
             # Определяем услугу
             service_names = {
@@ -107,9 +108,9 @@ def application():
                 '': 'Общая заявка'
             }
             service = service_names.get(form_data['service'], 'Общая заявка')
-            
-            # Формируем письмо - ТЕПЕРЬ ПРАВИЛЬНО!
-            body = f'''НОВАЯ ЗАЯВКА С САЙТА
+
+            # Формируем письмо
+            body = f'''НОВАЯ ЗАЯВКА С ОСНОВНОГО САЙТА
 
 Услуга: {service}
 Имя: {form_data['name']}
@@ -120,25 +121,27 @@ Email: {form_data['email']}
 ---
 Дата: {datetime.now().strftime("%Y-%m-%d %H:%M:%S")}
 '''
-            
+
+            recipient_email = os.environ.get('RECIPIENT_EMAIL')
+
             msg = Message(
                 subject=f'Заявка: {form_data["name"]} - {service}',
-                recipients=['artemrad@yandex.ru'],
+                recipients=[recipient_email],  # ← список с одним элементом из переменной
                 body=body
             )
-            
+
             print(f"DEBUG: Отправляю письмо...")
             mail.send(msg)
             print(f"DEBUG: Письмо отправлено успешно!")
-            
+
             flash('✅ Заявка успешно отправлена! Мы свяжемся с вами в ближайшее время.', 'success')
             return redirect(url_for('application'))
-            
+
         except Exception as e:
             print(f"DEBUG: Ошибка отправки: {e}")
             flash(f'❌ Ошибка отправки: {str(e)}', 'error')
             return render_template('application.html', form_data=form_data)
-    
+
     return render_template('application.html', form_data={})
 
 @app.route('/test-mail')

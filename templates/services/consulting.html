@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Консалтинг - Группа компаний "Борис"{% endblock %}
+
+{% block breadcrumb %}
+ &raquo; <a href="{{ url_for('services') }}">Услуги</a> &raquo; <span>Консалтинг</span>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><i class="fas fa-gavel"></i> Юридический консалтинг</h1>
+    <p class="page-subtitle">Профессиональное юридическое сопровождение вашего бизнеса</p>
+</div>
+
+<div class="service-detail">
+    <div class="service-description">
+        <h2>Юридические услуги для бизнеса</h2>
+        <p>Наша команда юристов предоставляет полный спектр юридических услуг для предприятий любого масштаба.</p>
+        
+        <div class="service-features">
+            <h3><i class="fas fa-balance-scale"></i> Направления работы:</h3>
+            <ul>
+                <li><strong>Корпоративное право:</strong> Регистрация компаний, внесение изменений, реорганизация, ликвидация</li>
+                <li><strong>Договорная работа:</strong> Разработка, экспертиза и сопровождение договоров</li>
+                <li><strong>Налоговое консультирование:</strong> Оптимизация налогообложения, сопровождение налоговых проверок</li>
+                <li><strong>Трудовое право:</strong> Кадровое делопроизводство, трудовые споры</li>
+                <li><strong>Судебное представительство:</strong> Защита интересов в арбитражных судах и судах общей юрисдикции</li>
+            </ul>
+        </div>
+        
+        <div class="service-cta">
+            <h3>Нужна юридическая помощь?</h3>
+            <p>Закажите бесплатную первичную консультацию с нашим юристом</p>
+            <a href="{{ url_for('application') }}?service=consulting" class="btn btn-primary btn-large">
+                <i class="fas fa-comments"></i> Заказать консультацию
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

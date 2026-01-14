@@ -1,7 +1,96 @@
 {% extends "base.html" %}
 
+{% block title %}Главная - Группа компаний{% endblock %}
+
+{% block breadcrumb %}{% endblock %}
+
 {% block content %}
-<h1>Добро пожаловать!</h1>
-<p>Это главная страница сайта группы компаний.</p>
-<a href="{{ url_for('application') }}">Оставить заявку</a>
+<section class="hero">
+    <div class="hero-content">
+        <h2>Комплексные бизнес-решения</h2>
+        <p class="subtitle">Логистика, консалтинг, торговля и международное представительство</p>
+        <div class="hero-buttons">
+            <a href="{{ url_for('application') }}" class="btn btn-primary">
+                <i class="fas fa-paper-plane"></i> Оставить заявку
+            </a>
+            <a href="{{ url_for('services') }}" class="btn btn-secondary">
+                <i class="fas fa-briefcase"></i> Наши услуги
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="features">
+    <h2>Почему выбирают нас</h2>
+    <div class="features-grid">
+        <div class="feature-card">
+            <i class="fas fa-award"></i>
+            <h3>Опыт</h3>
+            <p>Более 10 лет успешной работы на рынке</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-users"></i>
+            <h3>Команда</h3>
+            <p>Профессионалы с экспертизой в разных сферах</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-handshake"></i>
+            <h3>Надежность</h3>
+            <p>Выполняем обязательства в установленные сроки</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-globe"></i>
+            <h3>География</h3>
+            <p>Работаем по всей России и за рубежом</p>
+        </div>
+    </div>
+</section>
+
+<section class="services-preview">
+    <h2>Наши ключевые услуги</h2>
+    <div class="services-grid">
+        <div class="service-card">
+            <div class="service-icon">
+                <i class="fas fa-truck"></i>
+            </div>
+            <h3>Логистика</h3>
+            <p>Полный комплекс логистических услуг: международные перевозки, таможенное оформление, складская логистика</p>
+            <a href="{{ url_for('service_logistics') }}" class="service-link">
+                Подробнее <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+        
+        <div class="service-card">
+            <div class="service-icon">
+                <i class="fas fa-gavel"></i>
+            </div>
+            <h3>Консалтинг</h3>
+            <p>Юридическое сопровождение бизнеса, налоговое консультирование, разрешительная документация</p>
+            <a href="{{ url_for('service_consulting') }}" class="service-link">
+                Подробнее <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+        
+        <div class="service-card">
+            <div class="service-icon">
+                <i class="fas fa-globe-asia"></i>
+            </div>
+            <h3>Офис в Китае</h3>
+            <p>Ваше представительство в Китае: поиск поставщиков, контроль производства, логистика</p>
+            <a href="{{ url_for('service_china_office') }}" class="service-link">
+                Подробнее <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="cta">
+    <div class="cta-content">
+        <h2>Готовы к сотрудничеству?</h2>
+        <p>Оставьте заявку и мы свяжемся с вами в течение 24 часов для бесплатной консультации</p>
+        <a href="{{ url_for('application') }}" class="btn btn-primary btn-large">
+            <i class="fas fa-paper-plane"></i> Отправить заявку
+        </a>
+    </div>
+</section>
 {% endblock %}

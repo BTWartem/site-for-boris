@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Логистика - Группа компаний "Борис"{% endblock %}
+
+{% block breadcrumb %}
+ &raquo; <a href="{{ url_for('services') }}">Услуги</a> &raquo; <span>Логистика</span>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><i class="fas fa-truck"></i> Логистические услуги</h1>
+    <p class="page-subtitle">Полный комплекс логистических решений для вашего бизнеса</p>
+</div>
+
+<div class="service-detail">
+    <div class="service-description">
+        <h2>Наши логистические решения</h2>
+        <p>Мы предоставляем комплексные логистические услуги, которые позволяют оптимизировать цепочки поставок и снизить затраты на транспортировку.</p>
+        
+        <div class="service-features">
+            <h3><i class="fas fa-check-circle"></i> Что мы предлагаем:</h3>
+            <ul>
+                <li><strong>Международные перевозки:</strong> Морские, авиационные, автомобильные и железнодорожные перевозки по всему миру</li>
+                <li><strong>Таможенное оформление:</strong> Полное сопровождение таможенных процедур, подготовка документации</li>
+                <li><strong>Складская логистика:</strong> Аренда складских помещений, управление запасами, комплектация заказов</li>
+                <li><strong>Управление цепочками поставок:</strong> Оптимизация логистических процессов, снижение издержек</li>
+                <li><strong>Страхование грузов:</strong> Полное страхование на всех этапах транспортировки</li>
+            </ul>
+        </div>
+        
+        <div class="service-benefits">
+            <h3><i class="fas fa-star"></i> Преимущества работы с нами:</h3>
+            <div class="benefits-grid">
+                <div class="benefit">
+                    <i class="fas fa-clock"></i>
+                    <h4>Сроки</h4>
+                    <p>Соблюдение сроков доставки - наш приоритет</p>
+                </div>
+                <div class="benefit">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>Безопасность</h4>
+                    <p>Гарантия сохранности вашего груза</p>
+                </div>
+                <div class="benefit">
+                    <i class="fas fa-chart-line"></i>
+                    <h4>Отслеживание</h4>
+                    <p>Онлайн-отслеживание груза 24/7</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="service-sidebar">
+        <div class="sidebar-card">
+            <h3><i class="fas fa-calculator"></i> Рассчитать стоимость</h3>
+            <p>Отправьте параметры груза для расчета стоимости перевозки</p>
+            <a href="{{ url_for('application') }}?service=logistics" class="btn btn-primary btn-block">
+                <i class="fas fa-paper-plane"></i> Запросить расчет
+            </a>
+        </div>
+        
+        <div class="sidebar-card">
+            <h3><i class="fas fa-phone"></i> Консультация</h3>
+            <p>Нужна консультация по логистическим вопросам?</p>
+            <a href="tel:+74951234568" class="btn btn-secondary btn-block">
+                <i class="fas fa-phone-alt"></i> +7 (495) 123-45-68
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

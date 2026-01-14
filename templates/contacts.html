@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}Контакты - Группа компаний{% endblock %}
+
+{% block breadcrumb %}
+ &raquo; <span>Контакты</span>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><i class="fas fa-address-book"></i> Контакты</h1>
+    <p class="page-subtitle">Свяжитесь с нами удобным для вас способом</p>
+</div>
+
+<div class="contacts-container">
+    <div class="contacts-info">
+        <div class="contact-card">
+            <div class="contact-icon">
+                <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div class="contact-content">
+                <h3>Адрес офиса</h3>
+                <p>г. Москва, ул. Примерная, д. 123</p>
+                <p>Бизнес-центр "Стандарт", офис 456</p>
+                <a href="#" class="contact-link">
+                    <i class="fas fa-directions"></i> Построить маршрут
+                </a>
+            </div>
+        </div>
+        
+        <div class="contact-card">
+            <div class="contact-icon">
+                <i class="fas fa-phone"></i>
+            </div>
+            <div class="contact-content">
+                <h3>Телефоны</h3>
+                <p><strong>Общий отдел:</strong> +7 (495) 123-45-67</p>
+                <p><strong>Логистика:</strong> +7 (495) 123-45-68</p>
+                <p><strong>Консалтинг:</strong> +7 (495) 123-45-69</p>
+                <a href="tel:+74951234567" class="contact-link">
+                    <i class="fas fa-phone-volume"></i> Позвонить сейчас
+                </a>
+            </div>
+        </div>
+        
+        <div class="contact-card">
+            <div class="contact-icon">
+                <i class="fas fa-envelope"></i>
+            </div>
+            <div class="contact-content">
+                <h3>Электронная почта</h3>
+                <p><strong>Общие вопросы:</strong> info@boris-group.ru</p>
+                <p><strong>Заявки:</strong> order@boris-group.ru</p>
+                <p><strong>Партнерство:</strong> partner@boris-group.ru</p>
+                <a href="mailto:info@boris-group.ru" class="contact-link">
+                    <i class="fas fa-paper-plane"></i> Написать письмо
+                </a>
+            </div>
+        </div>
+        
+        <div class="contact-card">
+            <div class="contact-icon">
+                <i class="fas fa-clock"></i>
+            </div>
+            <div class="contact-content">
+                <h3>Время работы</h3>
+                <p><strong>Понедельник - Пятница:</strong> 9:00 - 18:00</p>
+                <p><strong>Суббота:</strong> 10:00 - 16:00</p>
+                <p><strong>Воскресенье:</strong> выходной</p>
+                <p class="note"><i class="fas fa-info-circle"></i> Прием заявок онлайн - круглосуточно</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="contacts-sidebar">
+        <div class="sidebar-card">
+            <h3><i class="fas fa-question-circle"></i> Есть вопросы?</h3>
+            <p>Заполните форму заявки и мы перезвоним вам в течение 30 минут</p>
+            <a href="{{ url_for('application') }}" class="btn btn-primary btn-block">
+                <i class="fas fa-paper-plane"></i> Оставить заявку
+            </a>
+        </div>
+        
+        <div class="sidebar-card">
+            <h3><i class="fas fa-user-tie"></i> Персональный менеджер</h3>
+            <p>Каждому клиенту назначается персональный менеджер, который сопровождает все ваши проекты</p>
+            <a href="{{ url_for('application') }}" class="btn btn-secondary btn-block">
+                <i class="fas fa-user-plus"></i> Запросить менеджера
+            </a>
+        </div>
+        
+        <div class="sidebar-card">
+            <h3><i class="fas fa-comments"></i> Онлайн-консультация</h3>
+            <p>Нужна срочная консультация? Напишите нам в мессенджер</p>
+            <div class="messenger-links">
+                <a href="#" class="messenger-link telegram">
+                    <i class="fab fa-telegram"></i> Telegram
+                </a>
+                <a href="#" class="messenger-link whatsapp">
+                    <i class="fab fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="map-section">
+    <h3><i class="fas fa-map"></i> Как нас найти</h3>
+    <div class="map-placeholder">
+        <i class="fas fa-map-marked-alt"></i>
+        <p>Карта проезда к нашему офису</p>
+    </div>
+</div>
+{% endblock %}

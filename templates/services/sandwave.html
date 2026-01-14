@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Sandwave - Группа компаний "Борис"{% endblock %}
+
+{% block breadcrumb %}
+ &raquo; <a href="{{ url_for('services') }}">Услуги</a> &raquo; <span>Sandwave</span>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><i class="fas fa-cube"></i> Sandwave</h1>
+    <p class="page-subtitle">Поставки нерудных материалов</p>
+</div>
+
+<div class="service-detail">
+    <div class="service-description">
+        <h2>Нерудные материалы</h2>
+        <p>Sandwave занимается поставками нерудных материалов для строительной отрасли.</p>
+        
+        <div class="service-features">
+            <h3><i class="fas fa-mountain"></i> Поставляемые материалы:</h3>
+            <ul>
+                <li><strong>Песок:</strong> Строительный, речной, карьерный</li>
+                <li><strong>Щебень:</strong> Гранитный, гравийный, известняковый</li>
+                <li><strong>Гравий:</strong> Различных фракций для строительных работ</li>
+                <li><strong>ПГС и ОПГС:</strong> Песчано-гравийные смеси</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

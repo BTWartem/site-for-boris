@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}CHB Trading - Группа компаний "Борис"{% endblock %}
+
+{% block breadcrumb %}
+ &raquo; <a href="{{ url_for('services') }}">Услуги</a> &raquo; <span>CHB Trading</span>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><i class="fas fa-chart-line"></i> CHB Trading</h1>
+    <p class="page-subtitle">Торговые операции и поставки оборудования</p>
+</div>
+
+<div class="service-detail">
+    <div class="service-description">
+        <h2>Торговые операции</h2>
+        <p>CHB Trading специализируется на поставках промышленного оборудования и сырья.</p>
+        
+        <div class="service-features">
+            <h3><i class="fas fa-industry"></i> Направления деятельности:</h3>
+            <ul>
+                <li><strong>Поставки оборудования:</strong> Промышленное, строительное, технологическое оборудование</li>
+                <li><strong>Сырье и материалы:</strong> Металлопрокат, химическое сырье, строительные материалы</li>
+                <li><strong>Комплектующие:</strong> Запчасти и комплектующие для различных отраслей промышленности</li>
+                <li><strong>Сервисное обслуживание:</strong> Монтаж, наладка и обслуживание поставляемого оборудования</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

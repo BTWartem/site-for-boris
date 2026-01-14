@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Офис в Китае - Группа компаний "Борис"{% endblock %}
+
+{% block breadcrumb %}
+ &raquo; <a href="{{ url_for('services') }}">Услуги</a> &raquo; <span>Офис в Китае</span>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><i class="fas fa-globe-asia"></i> Офис в Китае</h1>
+    <p class="page-subtitle">Ваше представительство в Китае для успешного бизнеса</p>
+</div>
+
+<div class="service-detail">
+    <div class="service-description">
+        <h2>Ваш бизнес в Китае</h2>
+        <p>Наш офис в Китае предоставляет полный спектр услуг для ведения бизнеса с китайскими партнерами.</p>
+        
+        <div class="service-features">
+            <h3><i class="fas fa-check-circle"></i> Услуги офиса:</h3>
+            <ul>
+                <li><strong>Поиск поставщиков:</strong> Поиск и проверка надежных китайских поставщиков</li>
+                <li><strong>Контроль производства:</strong> Контроль качества на всех этапах производства</li>
+                <li><strong>Ведение переговоров:</strong> Участие в переговорах с китайскими партнерами</li>
+                <li><strong>Юридическое сопровождение:</strong> Подготовка и проверка договоров на китайском языке</li>
+                <li><strong>Логистика из Китая:</strong> Организация доставки товаров из Китая в Россию</li>
+            </ul>
+        </div>
+        
+        <div class="service-cta">
+            <h3>Хотите начать бизнес с Китаем?</h3>
+            <p>Мы поможем на всех этапах - от поиска поставщика до доставки товара</p>
+            <a href="{{ url_for('application') }}?service=china-office" class="btn btn-primary btn-large">
+                <i class="fas fa-handshake"></i> Обсудить сотрудничество
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
