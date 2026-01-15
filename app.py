@@ -144,18 +144,5 @@ Email: {form_data['email']}
 
     return render_template('application.html', form_data={})
 
-@app.route('/test-mail')
-def test_mail():
-    try:
-        msg = Message(
-            subject='Тест почты',
-            recipients=['artemrad@yandex.ru'],
-            body='Тестовое письмо работает!'
-        )
-        mail.send(msg)
-        return '✅ Тестовое письмо отправлено!'
-    except Exception as e:
-        return f'❌ Ошибка: {e}'
-
 if __name__ == '__main__':
     app.run(debug=True, host='0.0.0.0', port=5000)
